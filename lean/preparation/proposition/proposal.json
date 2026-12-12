@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $G$ is finite, simple and undirected.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (l : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer $\\ell$ is positive. The graph $G$ is finite, simple and undirected. It has more than $\\ell$ vertices and remains connected after deletion of any set of fewer than $\\ell$ vertices.",
+      "id": "vertex-connectivity",
+      "lean_fragment": "    0 < l →\n    l < Fintype.card V →\n    (∀ S : Finset V, S.card < l → (G.induce {v : V | v ∉ S}).Connected) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every cycle of length at least four has a chord, which is an edge joining two nonconsecutive vertices of the cycle.",
+      "id": "chordality",
+      "lean_fragment": "    (∀ (n : ℕ), 4 ≤ n → ∀ vertices : Fin n → V,\n      Function.Injective vertices →\n      (∀ i j : Fin n, G.Adj (vertices i) (vertices j) ↔\n        (i.val + 1) % n = j.val ∨ (j.val + 1) % n = i.val) → False) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph has no clique with $\\ell+3$ vertices.",
+      "id": "clique-bound",
+      "lean_fragment": "    G.CliqueFree (l + 3) →\n    ∀ z : ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C(G,x)=\\sum_{k=0}^{\\omega(G)} c_k(G)x^k$$\nbe real? Here $\\omega(G)$ is the size of a largest clique, and $c_k(G)$ counts the $k$-vertex cliques, with $c_0(G)=1$ for the empty clique.",
+      "id": "ordinary-clique-polynomial",
+      "lean_fragment": "      (Finset.sum (Finset.range (Fintype.card V + 1))\n        (fun k => ((G.cliqueFinset k).card : ℂ) * z ^ k)) = 0 → z.im = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $\\ell$ and every finite simple undirected $\\ell$-vertex-connected chordal graph $G$ with no clique on $\\ell+3$ vertices, must every complex zero of its ordinary clique polynomial\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)} c_k(G)x^k$$\nbe real?",
+      "id": "all-complex-zeros-real",
+      "lean_fragment": "    ∀ z : ℂ,\n      (Finset.sum (Finset.range (Fintype.card V + 1))\n        (fun k => ((G.cliqueFinset k).card : ℂ) * z ^ k)) = 0 → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-125df68149edc1696ac5092267859a7ef5b52c38",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes a sufficient condition for every complex zero to be real. It covers every positive connectivity threshold and counts the empty clique once.",
+      "credit": "Hossein Teimoori Faal posed the conjecture in the first version of Sums of Polynomials and Clique Roots in 2021. The same preprint states the cases with connectivity thresholds one and two in Propositions Three dot Four and Three dot Five.",
+      "motivation": "The conjecture links vertex connectivity and the size of a largest clique to the real roots of the ordinary clique polynomial of a chordal graph.",
+      "statement": "For every positive integer $\\ell$ and every finite simple undirected $\\ell$-vertex-connected chordal graph $G$ with no clique on $\\ell+3$ vertices, must every complex zero of its ordinary clique polynomial\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)} c_k(G)x^k$$\nbe real? Here $\\omega(G)$ is the size of a largest clique, and $c_k(G)$ counts the $k$-vertex cliques, with $c_0(G)=1$ for the empty clique.",
+      "title": "Real roots of clique polynomials of chordal graphs with a connectivity-dependent clique bound"
+    },
+    "zh": {
+      "contribution": "冻结命题给出每个复零点都是实数的充分条件。它覆盖每个正整数连通度阈值，且在团多项式中将空团计一次。",
+      "credit": "Hossein Teimoori Faal 在二〇二一年预印本《多项式之和与团根》第一版中提出猜想。同篇命题三点四和三点五分别陈述连通度阈值为一和二的情形。",
+      "motivation": "这项猜想把弦图的顶点连通度、最大团的大小和普通团多项式的实根性联系起来。",
+      "statement": "对任意正整数 $\\ell$ 和任意有限简单无向图 $G$，若 $G$ 是 $\\ell$-顶点连通的弦图，且不含 $\\ell+3$ 个顶点的团，那么它的普通团多项式\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)} c_k(G)x^k$$\n的每个复零点是否都是实数？其中 $\\omega(G)$ 是团的最大顶点数，$c_k(G)$ 是含 $k$ 个顶点的团的数目，空团计一次，即 $c_0(G)=1$。",
+      "title": "弦图团多项式的实根性与随连通度变化的团大小上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004919-BDC6-RealCliqueRootsOfChordalGraphsWithBoundedCliqueSize",
+  "review_scope": {
+    "boundary_cases": "Positive thresholds use the standard vertex-connectivity convention. The one-vertex graph, if included under a loose use of connected, has a linear clique polynomial. The constant coefficient is one, and coefficients above the largest clique size are zero.",
+    "correspondence": {
+      "conclusion": "Every complex zero of the ordinary clique polynomial has zero imaginary part, which is equivalent to being real.",
+      "correspondence": "Finite simple graphs and indexed finite vertex subsets implement the graph and its clique counts. The potentially larger summation range adds only zero coefficients. The real-root conclusion is stated for all complex inputs as an implication from vanishing.",
+      "definitions": "The hypotheses use finite simple undirected graphs, vertex connectivity by deletion, and chordality by absence of induced cycles of length at least four. The ordinary clique polynomial counts cliques by their vertex cardinality and includes the empty clique.",
+      "hypotheses": "For each positive integer threshold, the graph has more vertices than the threshold, survives deletion of any smaller vertex set as a connected induced graph, is chordal, and contains no clique whose size is the threshold increased by three.",
+      "reviewer": "site-review-0Xi4mgLC83FF9Av97azlERYB5rPqrL7g-yL6KN2TLQQ",
+      "scope": "The manuscript covers the independently numbered Conjecture Four dot Three. The earlier propositions are the first two threshold cases. The source’s broader Question Four dot Two asks which classes have the property.",
+      "source_statement": "The first version of Hossein Teimoori Faal’s Sums of Polynomials and Clique Roots poses the exact parameterized assertion in Conjecture Four dot Three on page five."
+    },
+    "dependencies": "The frozen file imports Mathlib for finite sets, simple graphs, induced graphs, clique counts, and complex arithmetic. The credited special cases and the neighboring disproof supply historical context.",
+    "domains": "The threshold and clique sizes are natural numbers, the vertex type is finite, and the polynomial is evaluated in the complex numbers. Finite graphs admit the required equality and adjacency decisions.",
+    "nonvacuity": "For every positive threshold, the complete graph on one more vertex than the threshold is chordal, remains connected after the specified deletions, and meets the clique bound.",
+    "preparer": "site-publication-125df68149edc1696ac5092267859a7ef5b52c38",
+    "reviewer": "site-review-0Xi4mgLC83FF9Av97azlERYB5rPqrL7g-yL6KN2TLQQ",
+    "source_sha256": "1dd3323d2a2b58580e47c75c20fe25577fc0dd63fad54c96705068323faee403",
+    "target_digest": "65296cdc1ffebcd8ac8431c45c8ec10d7076fd7bb1847a1cff20233f6ee7c410"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "Section Four, Conjecture Four dot Three, page Five. The graph and polynomial definitions are in Section Two on pages Two and Three.",
+    "path": "README.md",
+    "prior_credit": "Hossein Teimoori Faal posed the conjecture in the cited preprint. Propositions Three dot Four and Three dot Five state the cases with vertex connectivity thresholds one and two.",
+    "revision": "125df68149edc1696ac5092267859a7ef5b52c38",
+    "sha256": "1dd3323d2a2b58580e47c75c20fe25577fc0dd63fad54c96705068323faee403"
+  },
+  "source_digest": "1dd3323d2a2b58580e47c75c20fe25577fc0dd63fad54c96705068323faee403",
+  "sources": {
+    "README.md": {
+      "sha256": "1dd3323d2a2b58580e47c75c20fe25577fc0dd63fad54c96705068323faee403"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (l : ℕ),\n    0 < l →\n    l < Fintype.card V →\n    (∀ S : Finset V, S.card < l → (G.induce {v : V | v ∉ S}).Connected) →\n    (∀ (n : ℕ), 4 ≤ n → ∀ vertices : Fin n → V,\n      Function.Injective vertices →\n      (∀ i j : Fin n, G.Adj (vertices i) (vertices j) ↔\n        (i.val + 1) % n = j.val ∨ (j.val + 1) % n = i.val) → False) →\n    G.CliqueFree (l + 3) →\n    ∀ z : ℂ,\n      (Finset.sum (Finset.range (Fintype.card V + 1))\n        (fun k => ((G.cliqueFinset k).card : ℂ) * z ^ k)) = 0 → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "65296cdc1ffebcd8ac8431c45c8ec10d7076fd7bb1847a1cff20233f6ee7c410"
+  },
+  "target_id": "proposition"
+}

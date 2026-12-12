@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty vertex types fit the domain and fail the later strict inequality on the vertex count. Every finite graph has a representative in this universe.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The real-zero implication is required for each graph in this domain that satisfies all the subsequent hypotheses.",
+      "definitions": "A Mathlib simple graph has symmetric and irreflexive adjacency, giving an undirected graph with neither loops nor parallel edges.",
+      "dependencies": "Mathlib supplies finite types and simple graphs. Equality and adjacency on a finite graph admit decidable presentations.",
+      "hypotheses": "Finiteness is built into the vertex type by its Fintype instance. The graph is otherwise arbitrary until the subsequent hypotheses.",
+      "nonvacuity": "For example, the complete graph on two vertices belongs to this domain and satisfies the hypotheses for threshold one.",
+      "quantifiers": "The outer quantifiers range over every finite vertex type and every simple graph on it, with the usual decidability data.",
+      "scope_and_credit": "Section Two on page two explicitly uses finite, simple, undirected graphs throughout. This convention applies to Faal’s Conjecture Four dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting the empty set recovers ordinary connectivity. Sets of size equal to the threshold fall outside the test.",
+      "clause": "vertex-connectivity",
+      "conclusion": "The conclusion is a consequence asked of graphs meeting the vertex-connectivity hypothesis together with chordality and the clique exclusion.",
+      "definitions": "The induced graph on the complement of the set of deleted vertices retains exactly the edges with both endpoints remaining.",
+      "dependencies": "The clause uses the finite-set cardinality and induced-graph connectivity definitions supplied by Mathlib.",
+      "hypotheses": "The strict bound on the vertex count and connectivity after all smaller deletions express vertex connectivity at least the chosen threshold.",
+      "nonvacuity": "For every positive threshold the complete graph on one more vertex continues to be connected after each allowed deletion.",
+      "quantifiers": "The threshold ranges over all positive natural numbers. The deletion test ranges over every finite subset of vertices smaller than that threshold.",
+      "scope_and_credit": "Page five uses the usual positive vertex-connectivity parameter. The connected and biconnected cases occur in Faal’s earlier propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length bound starts at four and therefore permits triangles. Injection requires distinct vertices in the cycle.",
+      "clause": "chordality",
+      "conclusion": "Absence of such an induced cycle is an input to the real-zero assertion for each graph in the conjecture.",
+      "definitions": "Adjacency exactly for cyclic neighbors describes an induced cycle. The cyclic modular expressions include the closing edge in either orientation.",
+      "dependencies": "The check uses finite indexing and the graph adjacency relation from the frozen Mathlib import.",
+      "hypotheses": "If any long cycle had no chord its cyclic listing would satisfy the forbidden adjacency equivalence. Conversely, the forbidden listing would give a chordless cycle.",
+      "nonvacuity": "All complete graphs meet the chordality hypothesis because any cycle of length four or more has edges between nonconsecutive vertices.",
+      "quantifiers": "The exclusion ranges over all lengths at least four and all injective cyclic lists of vertices of the corresponding length.",
+      "scope_and_credit": "Faal defines chordality by chords in cycles on page two and requires it explicitly in Conjecture Four dot Three on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with fewer vertices than the forbidden size satisfy the exclusion automatically. Cliques of size two above the threshold are permitted.",
+      "clause": "clique-bound",
+      "conclusion": "The clique exclusion is among the premises of the universal implication to real zeros of the ordinary clique polynomial.",
+      "definitions": "A clique is a set of pairwise adjacent distinct vertices. Mathlib’s clique-free predicate excludes cliques of the specified vertex cardinality.",
+      "dependencies": "Mathlib supplies the clique-free predicate, and the cardinality bound interpretation follows from taking subsets of a clique.",
+      "hypotheses": "The forbidden size is the threshold plus three. Any larger clique would contain a subset of that size, so the largest allowed size is the threshold plus two.",
+      "nonvacuity": "The complete graph on two more vertices than the threshold attains the largest allowed clique size and satisfies the other hypotheses.",
+      "quantifiers": "For each positive threshold and each graph the exclusion applies to every vertex subset of the specified size.",
+      "scope_and_credit": "The offset of three and its dependence on connectivity are explicit in Faal’s Conjecture Four dot Three on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is exactly one empty vertex set, giving constant coefficient one. The top degree is included even when the graph is complete.",
+      "clause": "ordinary-clique-polynomial",
+      "conclusion": "The sum in the zero test evaluates the same ordinary clique polynomial as the source, since terms above the maximum clique size have coefficient zero.",
+      "definitions": "The cardinality of the clique finset counts each clique as an unordered vertex set. Casting it to a complex number gives the coefficient of the corresponding power.",
+      "dependencies": "The clause uses Mathlib’s clique finsets, natural powers, finite sums, and the canonical cast from natural to complex coefficients.",
+      "hypotheses": "The finite vertex type and adjacency data make the clique finsets available. Clique-freeness controls the degree, while the counting sum works for any finite graph.",
+      "nonvacuity": "The polynomial takes value one at zero, so the tested polynomial is always nonzero. The complete graph on two vertices has a double real zero.",
+      "quantifiers": "The sum uses every natural clique size from zero through the number of vertices and is evaluated at an arbitrary complex input.",
+      "scope_and_credit": "Section Two on page three defines the ordinary clique polynomial, gives the largest-clique upper limit, and counts the empty clique once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated zeros satisfy the same condition as simple zeros. The constant term one rules out the zero polynomial and a zero at the origin.",
+      "clause": "all-complex-zeros-real",
+      "conclusion": "The implication runs from being a complex zero to having imaginary part zero. It expresses the source’s assertion that all roots are real.",
+      "definitions": "A zero is a complex number at which the clique polynomial evaluates to zero. Such a number is real exactly when its imaginary part is zero.",
+      "dependencies": "The final equality uses the imaginary-part projection of a complex number and the same evaluated finite sum as the polynomial clause.",
+      "hypotheses": "The realness statement is conditional on the clique sum vanishing, after the graph satisfies the specified connectivity, chordality, and clique exclusion.",
+      "nonvacuity": "For threshold one, the two-vertex complete graph is admissible and its clique polynomial vanishes at minus one.",
+      "quantifiers": "The last quantifier covers every complex number for each admissible graph and each positive connectivity threshold.",
+      "scope_and_credit": "Page three defines a clique root as a real zero. Page five applies the all-real-zero conclusion to the exact graph class of Conjecture Four dot Three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a39c62ffe4f36760c78cdffb553155d7e36ab9958721bdefc91cd7d71b8296d",
+  "repository": "lean4human/L4H-20261212-004919-BDC6-RealCliqueRootsOfChordalGraphsWithBoundedCliqueSize",
+  "reviewer_operation": "site-review-0Xi4mgLC83FF9Av97azlERYB5rPqrL7g-yL6KN2TLQQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit maps the entire assertion in Conjecture Four dot Three on page five and the graph and polynomial conventions on pages two and three to six frozen anchors. The anchors account for the finite simple undirected graph domain, the positive vertex-connectivity threshold, chordality, exclusion of the specified clique, the ordinary clique polynomial including the empty clique, and the universal real-zero conclusion in the stated direction. Propositions Three dot Four and Three dot Five cover threshold cases one and two. The independently worded Question Four dot Two asks which classes have real-rooted clique polynomials and has a different requested scope.",
+  "source_digest": "1dd3323d2a2b58580e47c75c20fe25577fc0dd63fad54c96705068323faee403",
+  "target_id": "proposition"
+}
