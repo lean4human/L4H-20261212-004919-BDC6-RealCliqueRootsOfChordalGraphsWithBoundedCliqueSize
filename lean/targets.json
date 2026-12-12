@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004919-BDC6-RealCliqueRootsOfChordalGraphsWithBoundedCliqueSize",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $\\ell$ and every finite simple undirected $\\ell$-vertex-connected chordal graph $G$ with no clique on $\\ell+3$ vertices, must every complex zero of its ordinary clique polynomial\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)} c_k(G)x^k$$\nbe real? Here $\\omega(G)$ is the size of a largest clique, and $c_k(G)$ counts the $k$-vertex cliques, with $c_0(G)=1$ for the empty clique.",
+          "title": "Real roots of clique polynomials of chordal graphs with a connectivity-dependent clique bound",
+          "value": "The conjecture proposes a uniform real-rootedness criterion for clique polynomials of chordal graphs by relating maximum clique size to vertex connectivity."
+        },
+        "zh": {
+          "statement": "对任意正整数 $\\ell$ 和任意有限简单无向图 $G$，若 $G$ 是 $\\ell$-顶点连通的弦图，且不含 $\\ell+3$ 个顶点的团，那么它的普通团多项式\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)} c_k(G)x^k$$\n的每个复零点是否都是实数？其中 $\\omega(G)$ 是团的最大顶点数，$c_k(G)$ 是含 $k$ 个顶点的团的数目，空团计一次，即 $c_0(G)=1$。",
+          "title": "弦图团多项式的实根性与随连通度变化的团大小上界",
+          "value": "这项猜想把最大团的大小与顶点连通度联系起来，为弦图的团多项式提出一个统一的实根性判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "Section Four, Conjecture Four dot Three, page Five. The graph and polynomial definitions are in Section Two on pages Two and Three.",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal posed the conjecture in the cited preprint. Propositions Three dot Four and Three dot Five state the cases with vertex connectivity thresholds one and two.",
+        "revision": "125df68149edc1696ac5092267859a7ef5b52c38",
+        "sha256": "1dd3323d2a2b58580e47c75c20fe25577fc0dd63fad54c96705068323faee403"
+      },
+      "state": "preparing",
+      "target_digest": "65296cdc1ffebcd8ac8431c45c8ec10d7076fd7bb1847a1cff20233f6ee7c410"
+    }
+  }
 }
